@@ -1,0 +1,157 @@
+/* ── Casa Marea — Cinematic CSS Module ──────────────────────────────────────
+   Dark luxury coastal palette.
+   --cwp-accent: 201,168,106  (bronce cálido)
+   --bg: #0c0f12 (noche costera)
+   --fg: #f0ece3 (crema)
+*/
+
+/* ============================================================================
+   GLASSMORPHISM
+   ============================================================================ */
+.glass {
+  background: rgba(255, 255, 255, 0.055);
+  backdrop-filter: blur(22px) saturate(1.3);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+    0 24px 70px -20px rgba(0, 0, 0, 0.55);
+}
+
+/* Dark floating panel — over dark bg */
+.glassPanel {
+  background: rgba(12, 15, 18, 0.62);
+  backdrop-filter: blur(28px) saturate(1.25);
+  -webkit-backdrop-filter: blur(28px) saturate(1.25);
+  border: 1px solid rgba(201, 168, 106, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(201, 168, 106, 0.12),
+    0 30px 80px -24px rgba(0, 0, 0, 0.75);
+}
+
+/* Light panel for quotes/callouts over dark bg */
+.glassLight {
+  background: rgba(240, 236, 227, 0.93);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 30px 80px -22px rgba(0, 0, 0, 0.65);
+}
+
+/* Diagonal specular sheen — add to panels (needs position:relative) */
+.glassSheen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(201, 168, 106, 0.06) 38%,
+    rgba(255, 255, 255, 0.1) 48%,
+    rgba(201, 168, 106, 0.03) 58%,
+    transparent 100%
+  );
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+/* ============================================================================
+   CURSOR GLOW — bronce spotlight
+   ============================================================================ */
+.cursorGlow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 520px;
+  height: 520px;
+  margin-left: -260px;
+  margin-top: -260px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 5;
+  background: radial-gradient(
+    circle,
+    rgba(201, 168, 106, 0.065) 0%,
+    rgba(201, 168, 106, 0.028) 40%,
+    transparent 70%
+  );
+  will-change: transform;
+}
+
+/* ============================================================================
+   KEYFRAMES
+   ============================================================================ */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(201,168,106,0.03) 0%,
+    rgba(201,168,106,0.12) 50%,
+    rgba(201,168,106,0.03) 100%
+  );
+  background-size: 200% 100%;
+  animation: hotelShimmer 2s ease infinite;
+}
+@keyframes hotelShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.breathe { animation: hotelBreathe 5.5s ease-in-out infinite; }
+@keyframes hotelBreathe {
+  0%,100% { opacity: 0.5; }
+  50% { opacity: 0.85; }
+}
+
+.float { animation: hotelFloat 7s ease-in-out infinite; }
+@keyframes hotelFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+.kenBurns { animation: hotelKenBurns 24s ease-in-out infinite alternate; }
+@keyframes hotelKenBurns {
+  0% { transform: scale(1.02) translate(0, 0); }
+  100% { transform: scale(1.13) translate(-1.5%, 1.5%); }
+}
+
+/* Bronze drop motif */
+.drop {
+  border-radius: 50%;
+  background: rgba(201, 168, 106, 0.85);
+  box-shadow: 0 0 14px 2px rgba(201, 168, 106, 0.35);
+}
+.dropFall { animation: hotelDropFall 3.4s cubic-bezier(0.5, 0, 0.5, 1) infinite; }
+@keyframes hotelDropFall {
+  0% { transform: translateY(-6px); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(6px); opacity: 0; }
+}
+
+/* Bronze underline for nav */
+.underline::after {
+  content: "";
+  position: absolute;
+  bottom: -1px; left: 0; right: 0;
+  height: 1.5px;
+  background: #c9a86a;
+  box-shadow: 0 0 8px rgba(201, 168, 106, 0.5);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.underlineActive::after { transform: scaleX(1); }
+
+/* ============================================================================
+   REDUCED MOTION
+   ============================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .shimmer, .breathe, .float, .kenBurns, .dropFall { animation: none; }
+  .shimmer { background: rgba(201, 168, 106, 0.06); }
+  .underline::after { transition: none; }
+  .cursorGlow { display: none; }
+}

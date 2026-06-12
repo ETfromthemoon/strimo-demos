@@ -1,0 +1,222 @@
+/* ── Clínica Lumé — CSS Module ───────────────────────────────────────────── */
+
+/* Spotlight cursor glow */
+.spotlight {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    600px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(201, 138, 134, 0.13) 0%,
+    rgba(216, 164, 143, 0.06) 40%,
+    transparent 70%
+  );
+  transition: opacity 0.3s ease;
+}
+
+/* Blur-to-focus stagger reveal base */
+.revealItem {
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(22px);
+}
+
+.revealItem.visible {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translateY(0);
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Stagger delays */
+.delay1 { transition-delay: 0.08s; }
+.delay2 { transition-delay: 0.18s; }
+.delay3 { transition-delay: 0.28s; }
+.delay4 { transition-delay: 0.38s; }
+
+/* Treatment sticky scroll */
+.stickyPanel {
+  position: sticky;
+  top: 6rem;
+  height: calc(100svh - 8rem);
+  max-height: 640px;
+}
+
+/* Treatment image transition */
+.treatImgWrap {
+  overflow: hidden;
+  border-radius: 1.5rem;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* Mobile swipe gallery */
+.swipeGallery {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  gap: 1rem;
+  padding-bottom: 0.5rem;
+}
+
+.swipeGallery::-webkit-scrollbar {
+  display: none;
+}
+
+.swipeCard {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+  width: min(88vw, 340px);
+}
+
+/* Doctor tilt card */
+.tiltCard {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Scrollytelling active indicator */
+.treatLine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(201, 138, 134, 0.15);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.treatLineActive {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, #c98a86, #d8a48f);
+  transform-origin: top;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Parallax image wrapper — clips overflow */
+.parallaxClip {
+  overflow: hidden;
+  border-radius: 2rem;
+  position: relative;
+}
+
+/* Results gallery ambient pill */
+.ambientPill {
+  background: linear-gradient(135deg, rgba(201, 138, 134, 0.12), rgba(216, 164, 143, 0.08));
+  border: 1px solid rgba(201, 138, 134, 0.18);
+  border-radius: 9999px;
+  padding: 0.25rem 0.9rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #c98a86;
+}
+
+/* ============================================================================
+   GLASSMORPHISM — dark glass over light cream base
+   ============================================================================ */
+
+/* Subtle light glass (over image areas) */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 20px 60px -18px rgba(58, 43, 51, 0.25);
+}
+
+/* Dark floating panel — for CTAs / booking over cream bg */
+.glassPanel {
+  background: rgba(58, 43, 51, 0.06);
+  backdrop-filter: blur(20px) saturate(1.15);
+  -webkit-backdrop-filter: blur(20px) saturate(1.15);
+  border: 1px solid rgba(201, 138, 134, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(201, 138, 134, 0.12),
+    0 24px 60px -18px rgba(58, 43, 51, 0.18);
+}
+
+/* Diagonal specular sheen — position:relative required */
+.glassSheen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(201, 138, 134, 0.08) 38%,
+    rgba(255, 255, 255, 0.12) 48%,
+    rgba(201, 138, 134, 0.04) 58%,
+    transparent 100%
+  );
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+/* Global cursor glow — mauve/rose */
+.cursorGlow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 480px;
+  height: 480px;
+  margin-left: -240px;
+  margin-top: -240px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 5;
+  background: radial-gradient(
+    circle,
+    rgba(201, 138, 134, 0.06) 0%,
+    rgba(201, 138, 134, 0.025) 40%,
+    transparent 70%
+  );
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursorGlow { display: none; }
+}
+
+/* ============================================================================
+   KEYFRAMES — existing (kept below)
+   ============================================================================ */
+
+/* Keyframe: fade-up used by JS-less fallback */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* Reduced motion: disable everything */
+@media (prefers-reduced-motion: reduce) {
+  .spotlight { display: none; }
+  .revealItem {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .tiltCard { transform: none !important; }
+  .stickyPanel { position: relative; height: auto; max-height: none; }
+}

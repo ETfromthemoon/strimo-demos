@@ -1,0 +1,244 @@
+/* =========================================================
+   BRASA — CSS Module
+   Teatro del fuego: cortina, crossfade, marquee, parallax
+   ========================================================= */
+
+/* Cortina de apertura */
+.curtainLeft,
+.curtainRight {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 60;
+  background: #0c0a09;
+  will-change: transform;
+}
+.curtainLeft  { left: 0; transform-origin: left center; }
+.curtainRight { right: 0; transform-origin: right center; }
+
+/* Crossfade de imágenes de fondo */
+.bgSlide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.6s ease-in-out;
+  object-fit: cover;
+}
+.bgSlideActive {
+  opacity: 1;
+}
+
+/* Título principal — dorado sólido con halo de fuego */
+.maskedTitle {
+  font-family: var(--font-display), ui-serif, Georgia, serif;
+  font-size: clamp(4rem, 13vw, 10rem);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+  display: block;
+  color: #f0cc6e;
+
+  /* Halo difuso para separar del fondo oscuro */
+  filter: drop-shadow(0 0 40px rgba(202, 162, 74, 0.6))
+          drop-shadow(0 2px 8px rgba(0, 0, 0, 0.95));
+}
+
+/* Marquee de prensa */
+.marqueeTrack {
+  display: flex;
+  gap: 4rem;
+  white-space: nowrap;
+  animation: marqueeScroll 28s linear infinite;
+}
+.marqueeTrack:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Velas: titileo en la escena del chef */
+.candleGlow {
+  animation: candleTicker 4s ease-in-out infinite alternate;
+}
+
+@keyframes candleTicker {
+  0%   { opacity: 0.72; }
+  33%  { opacity: 0.85; }
+  66%  { opacity: 0.65; }
+  100% { opacity: 0.8; }
+}
+
+/* Botón magnético */
+.magneticBtn {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.18s ease,
+              box-shadow 0.18s ease;
+  cursor: pointer;
+}
+
+/* ── Tasting menu scrollytelling ────────────────────────────── */
+
+/* Row item — dimmed by default, lit when active */
+.courseItem {
+  transition: opacity 0.4s ease;
+  opacity: 0.38;
+}
+.courseItemActive {
+  opacity: 1;
+}
+
+/* Left accent marker (vertical bar) */
+.courseMarker {
+  flex-shrink: 0;
+  width: 2px;
+  height: 2.2rem;
+  background: rgba(202, 162, 74, 0.18);
+  border-radius: 2px;
+  transition: background 0.4s ease, transform 0.4s ease;
+  margin-top: 0.35rem;
+  /* hide on sm+ — only used inside the flex row on mobile */
+  display: none;
+}
+/* Only show in the desktop list column (sm:contents resets flex) */
+@media (min-width: 640px) {
+  .courseMarker {
+    display: none; /* handled by sm:contents grid */
+  }
+}
+.courseMarkerActive {
+  background: var(--accent, #caa24a);
+}
+
+/* Plate image — cross-fade */
+.plateImg {
+  opacity: 0;
+  transition: opacity 0.55s ease-in-out;
+}
+.plateImgActive {
+  opacity: 1;
+}
+
+/* Sticky plate wrapper */
+.stickyPlate {
+  position: sticky;
+  top: 6rem;
+}
+
+/* Progress dots under the sticky image */
+.progressDot {
+  flex: 1;
+  height: 2px;
+  background: rgba(202, 162, 74, 0.18);
+  border-radius: 2px;
+  transition: background 0.4s ease;
+}
+.progressDotActive {
+  background: var(--accent, #caa24a);
+}
+
+/* Parallax en galería */
+.parallaxImg {
+  will-change: transform;
+}
+
+/* ============================================================================
+   GLASSMORPHISM — over dark embers base #0c0a09
+   ============================================================================ */
+
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px) saturate(1.25);
+  -webkit-backdrop-filter: blur(20px) saturate(1.25);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 24px 70px -20px rgba(0, 0, 0, 0.65);
+}
+
+.glassPanel {
+  background: rgba(6, 4, 3, 0.68);
+  backdrop-filter: blur(28px) saturate(1.2);
+  -webkit-backdrop-filter: blur(28px) saturate(1.2);
+  border: 1px solid rgba(202, 162, 74, 0.15);
+  box-shadow:
+    inset 0 1px 0 rgba(202, 162, 74, 0.08),
+    0 32px 80px -24px rgba(0, 0, 0, 0.8);
+}
+
+.glassSheen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(202, 162, 74, 0.07) 38%,
+    rgba(255, 255, 255, 0.06) 48%,
+    rgba(202, 162, 74, 0.03) 58%,
+    transparent 100%
+  );
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+/* Global cursor glow — gold ember */
+.cursorGlow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 520px;
+  height: 520px;
+  margin-left: -260px;
+  margin-top: -260px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 5;
+  background: radial-gradient(
+    circle,
+    rgba(202, 162, 74, 0.07) 0%,
+    rgba(122, 46, 29, 0.04) 45%,
+    transparent 70%
+  );
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass, .glassPanel { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .cursorGlow { display: none; }
+}
+
+/* reduced motion overrides */
+@media (prefers-reduced-motion: reduce) {
+  .curtainLeft,
+  .curtainRight {
+    display: none;
+  }
+  .maskedTitle {
+    /* keep the gradient but drop the filter animation overhead */
+    filter: none;
+  }
+  .marqueeTrack {
+    animation: none;
+  }
+  .candleGlow {
+    animation: none;
+    opacity: 0.75;
+  }
+  .bgSlide {
+    transition: none;
+  }
+  .courseItem {
+    opacity: 1;
+  }
+  .plateImg {
+    transition: none;
+  }
+  .parallaxImg {
+    transform: none !important;
+  }
+}

@@ -1,0 +1,143 @@
+/* ── Cinematic Web Premium — MIRADOR ──────────────────────────────────────
+   Accent latón: #9a7339  →  --cwp-accent: 154,115,57
+   ──────────────────────────────────────────────────────────────────────── */
+
+/* ============================================================
+   GLASSMORPHISM
+   ============================================================ */
+
+/* Panel oscuro — overlays en ConstructionStory (fondo dark) */
+.glassPanel {
+  background: rgba(10, 8, 6, 0.44);
+  backdrop-filter: blur(24px) saturate(1.2);
+  -webkit-backdrop-filter: blur(24px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    0 24px 60px -18px rgba(0, 0, 0, 0.6);
+}
+
+/* Panel crema — callouts en secciones claras */
+.glassLight {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(0, 0, 0, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 18px 50px -14px rgba(0, 0, 0, 0.12);
+}
+
+/* Specular sheen diagonal — añadir a panels (requiere position:relative) */
+.glassSheen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.07) 38%,
+    rgba(255, 255, 255, 0.13) 48%,
+    rgba(255, 255, 255, 0.03) 58%,
+    transparent 100%
+  );
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+/* ============================================================
+   CURSOR GLOW — spotlight latón global
+   ============================================================ */
+.cursorGlow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 480px;
+  height: 480px;
+  margin-left: -240px;
+  margin-top: -240px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 5;
+  background: radial-gradient(
+    circle,
+    rgba(154, 115, 57, 0.07) 0%,
+    rgba(154, 115, 57, 0.03) 40%,
+    transparent 70%
+  );
+  will-change: transform;
+}
+
+/* ============================================================
+   BOTONES — 3 estilos disponibles
+   ============================================================ */
+
+/* Opción A — Dark Glass (cristal oscuro) */
+.btnGlass {
+  background: rgba(0, 0, 0, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+  box-shadow: 0 4px 24px -8px rgba(0, 0, 0, 0.3);
+  transition: opacity 0.22s ease;
+}
+.btnGlass:hover { opacity: 0.8; }
+.btnGlass:focus-visible { outline: 2px solid #000; outline-offset: 3px; }
+
+/* Opción B — Hairline → Fill (implementado por defecto) */
+.btnHairline {
+  background: transparent;
+  border: 1.5px solid #0f0f0d;
+  color: #0f0f0d;
+  transition:
+    background 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btnHairline:hover { background: #0f0f0d; color: #ffffff; }
+.btnHairline:focus-visible { outline: 2px solid #0f0f0d; outline-offset: 3px; }
+
+/* Opción C — Frosted Glass (cristal claro) */
+.btnFrost {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  color: #0f0f0d;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 12px -4px rgba(0, 0, 0, 0.1);
+  transition: background 0.22s ease;
+}
+.btnFrost:hover { background: rgba(255, 255, 255, 0.9); }
+.btnFrost:focus-visible { outline: 2px solid #000; outline-offset: 3px; }
+
+/* ============================================================
+   KEYFRAMES & UTILITIES
+   ============================================================ */
+
+/* Latón drop accents — columna de gotas verticales */
+.drop {
+  display: block;
+  border-radius: 50%;
+  background: rgba(202, 162, 74, 0.9);
+  box-shadow: 0 0 10px 2px rgba(202, 162, 74, 0.35);
+}
+.dropFall {
+  animation: miradorDropFall 3.4s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+@keyframes miradorDropFall {
+  0%   { transform: translateY(-7px); opacity: 0; }
+  18%  { opacity: 1; }
+  82%  { opacity: 1; }
+  100% { transform: translateY(7px); opacity: 0; }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .dropFall { animation: none; opacity: 0.7; }
+  .cursorGlow { display: none; }
+  .glassSheen::before { opacity: 0; }
+  .btnHairline, .btnGlass, .btnFrost { transition: none; }
+}

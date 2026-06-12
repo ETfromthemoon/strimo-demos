@@ -1,0 +1,132 @@
+/* =========================================================
+   MIRADOR — CSS Module
+   Swiss / arquitectónico: líneas dibujadas, count-up, grid
+   ========================================================= */
+
+/* Grid de celdas tipo plano arquitectónico */
+.datasheetGrid {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr 1px 1fr;
+  border-top: 1px solid rgba(26,25,22,0.14);
+  border-left: 1px solid rgba(26,25,22,0.14);
+}
+
+.datasheetCell {
+  padding: 1.5rem;
+  border-right: 1px solid rgba(26,25,22,0.14);
+  border-bottom: 1px solid rgba(26,25,22,0.14);
+}
+
+.datasheetDivider {
+  background: rgba(26,25,22,0.14);
+  border-right: 1px solid rgba(26,25,22,0.14);
+  border-bottom: 1px solid rgba(26,25,22,0.14);
+}
+
+/* Líneas que se dibujan */
+.drawLine {
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 1.1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.drawLineVisible {
+  transform: scaleX(1);
+}
+
+.drawLineVert {
+  transform-origin: top center;
+  transform: scaleY(0);
+  transition: transform 1.1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.drawLineVertVisible {
+  transform: scaleY(1);
+}
+
+/* Barra de avance de obra */
+.progressBar {
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.progressBarVisible {
+  transform: scaleX(1);
+}
+
+/* Índice lateral sticky */
+.indexNav {
+  position: sticky;
+  top: 5rem;
+  height: fit-content;
+}
+
+.indexItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  opacity: 0.38;
+  transition: opacity 0.25s ease, color 0.25s ease;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  background: none;
+  border: none;
+}
+.indexItem:hover {
+  opacity: 0.7;
+}
+.indexItemActive {
+  opacity: 1;
+  color: var(--accent, #9a7339);
+}
+
+.indexNumber {
+  font-size: 0.6rem;
+  opacity: 0.55;
+  min-width: 1.4rem;
+}
+
+/* Fila expandible de tipología */
+.floorPlanRow {
+  transition: background 0.2s ease;
+}
+.floorPlanRow:hover {
+  background: rgba(154,115,57,0.05);
+}
+
+.floorPlanExpand {
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  max-height: 0;
+}
+.floorPlanExpandOpen {
+  max-height: 300px;
+}
+
+/* Amenity index line */
+.amenityLine {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid rgba(26,25,22,0.1);
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .drawLine {
+    transform: scaleX(1) !important;
+    transition: none;
+  }
+  .drawLineVert {
+    transform: scaleY(1) !important;
+    transition: none;
+  }
+  .progressBar {
+    transform: scaleX(1) !important;
+    transition: none;
+  }
+}
